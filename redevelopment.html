@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Redevelopment Portal — Suricon Realty | Mumbai Suburbs</title>
+    <meta name="description" content="Explore building redevelopment with Suricon Realty. Estimate your upgraded carpet area and corpus fund using our interactive CHS Feasibility Calculator.">
+    <!-- Premium Stylesheet -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        /* Redevelopment Page specific CSS */
+        .redev-hero {
+            padding-top: 180px;
+            padding-bottom: 80px;
+            background-color: var(--color-cream-dark);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .redev-hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .redev-hero-title {
+            font-size: clamp(34px, 4vw, 56px);
+            font-family: var(--font-accent);
+            line-height: 1.15;
+            color: var(--color-navy);
+            margin-bottom: 25px;
+        }
+
+        .redev-hero-title em {
+            font-style: italic;
+            color: var(--color-gold-dark);
+        }
+
+        /* Roadmap timeline */
+        .roadmap-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 60px auto 0;
+            padding-left: 50px;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 0;
+            bottom: 0;
+            width: 1.5px;
+            background-color: var(--color-border-light);
+        }
+
+        .roadmap-step {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .roadmap-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            left: -42px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--color-cream-base);
+            border: 2px solid var(--color-gold);
+            z-index: 2;
+            transition: var(--transition-quick);
+        }
+
+        .roadmap-step:hover::before {
+            background-color: var(--color-gold-dark);
+            border-color: var(--color-gold-dark);
+            transform: scale(1.15);
+        }
+
+        .roadmap-num {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--color-gold-dark);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .roadmap-title {
+            font-family: var(--font-primary);
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--color-navy);
+            margin-bottom: 12px;
+        }
+
+        .roadmap-desc {
+            font-size: 13.5px;
+            line-height: 1.8;
+            color: var(--color-text-muted);
+            max-width: 780px;
+        }
+
+        /* FAQ Dropdowns */
+        .faq-accordion {
+            max-width: 900px;
+            margin: 50px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--color-border-light);
+            border-radius: 4px;
+            background-color: var(--color-white);
+            overflow: hidden;
+            transition: var(--transition-quick);
+        }
+
+        .faq-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 24px 30px;
+            font-family: var(--font-primary);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--color-navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-trigger::after {
+            content: '▾';
+            font-size: 18px;
+            color: var(--color-gold-dark);
+            transition: var(--transition-quick);
+        }
+
+        .faq-item.active .faq-trigger::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 0 30px;
+            border-top: 1px solid transparent;
+        }
+
+        .faq-item.active .faq-panel {
+            padding: 10px 30px 30px;
+            border-top-color: var(--color-border-light);
+            max-height: 300px;
+        }
+
+        .faq-panel p {
+            font-size: 13.5px;
+            line-height: 1.8;
+            color: var(--color-text-muted);
+        }
+    </style>
+</head>
+<body class="redevelopment-page">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-ring"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header-light">
+        <a href="index.html" class="logo">
+            <img src="assets/logos/logo.png" alt="Suricon Realty Logo" class="logo-img">
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li class="active"><a href="redevelopment.html">Redevelopment</a></li>
+                <li><a href="invest.html">Co-Investment</a></li>
+                <li><a href="contact.html">Inquire</a></li>
+            </ul>
+            <a href="contact.html" class="nav-cta">Enquire Now</a>
+        </nav>
+        <button class="mobile-menu-btn" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- 1. HERO SECTION -->
+        <section class="redev-hero">
+            <div class="redev-hero-grid">
+                <div class="reveal reveal-left">
+                    <span class="section-eyebrow">Architect-Led Transformation</span>
+                    <h1 class="redev-hero-title">Upgrade Your Society. <em>Zero Cost. Flawless Design.</em></h1>
+                    <p style="font-size: 15px; color: var(--color-text-muted); line-height: 1.8;">Ageing infrastructure, structural fissures, lack of parking, and failing plumbing? It is time for redevelopment. With Suricon Realty, housing societies transition into high-efficiency luxury buildings. Under Aasim Mansuri's architectural supervision, you secure up to 25%+ extra carpet area, generous corpus funds, and modern amenities, all while residing in rented luxury covered completely by our monthly relocation compensations.</p>
+                </div>
+                <div class="reveal reveal-right">
+                    <div style="border-radius: 4px; overflow:hidden; border: 1px solid var(--color-border-light); box-shadow: 0 20px 40px rgba(0,0,0,0.04);">
+                        <img src="assets/images/vasai_redevelopment.png" alt="Vasai West Redevelopment Proposal" style="width:100%; height:380px; object-fit:cover; display:block;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INTERACTIVE CHS FEASIBILITY CALCULATOR -->
+        <section style="background-color: var(--color-cream-base); padding: 120px var(--site-padding-x); border-top: 1px solid var(--color-border-light);">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <span class="section-eyebrow" style="margin:0 auto 20px;">Redevelopment Modeler</span>
+                    <h2 class="section-title">CHS Redevelopment <em>Feasibility Calculator</em></h2>
+                    <p class="section-desc" style="margin-left:auto; margin-right:auto;">Enter your society's baseline statistics to receive an instant, provable estimate of your spatial upgrades and financial compensation parameters.</p>
+                </div>
+                
+                <div class="calc-container glass-card-light reveal">
+                    <!-- Calculator Inputs -->
+                    <div class="calc-inputs">
+                        <div class="calc-range-wrapper">
+                            <div class="calc-range-header">
+                                <span>Current Flat Carpet Area</span>
+                                <span class="val"><span id="val-current-area">650</span> Sq.Ft.</span>
+                            </div>
+                            <input type="range" class="calc-slider" id="calc-current-area" min="300" max="1500" step="25" value="650">
+                        </div>
+
+                        <div class="calc-range-wrapper">
+                            <div class="calc-range-header">
+                                <span>Approximate Society Plot Footprint</span>
+                                <span class="val"><span id="val-plot-size">1000</span> Sq.Mtr.</span>
+                            </div>
+                            <input type="range" class="calc-slider" id="calc-plot-size" min="400" max="5000" step="50" value="1000">
+                        </div>
+
+                        <div class="custom-form-group">
+                            <label>Internal Architecture Finish</label>
+                            <select class="custom-form-control" id="calc-flat-type">
+                                <option value="standard">Standard Elegant Layouts (Premium Vitrified, Modish Bathrooms)</option>
+                                <option value="premium">Bespoke Architectural Grade Layouts (Italian Marble, Concealed AC ducts)</option>
+                            </select>
+                        </div>
+
+                        <div class="custom-form-group" style="margin-top: 15px;">
+                            <label>Proximity to Transit / Railway Station</label>
+                            <select class="custom-form-control" id="calc-station-proximity">
+                                <option value="standard">Standard Suburban (10-20 mins walk / auto ride)</option>
+                                <option value="prime">Prime Station Hub (Within 5-10 mins walk / walking distance)</option>
+                                <option value="interior">Interior Pocket (20+ mins auto commute / deep suburbs)</option>
+                            </select>
+                        </div>
+
+                        <div class="custom-form-group" style="margin-top: 15px;">
+                            <label>Surroundings & Environmental Outlook</label>
+                            <select class="custom-form-control" id="calc-environment-grade">
+                                <option value="standard">Standard Residential Area (Average neighborhood road)</option>
+                                <option value="premium">Aesthetic Premium (Wide road, open visual fields, peaceful surroundings)</option>
+                                <option value="congested">High-Density Area (Narrow lanes, high commercial/traffic noise)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Results -->
+                    <div class="calc-results">
+                        <h4 style="font-family: var(--font-primary); font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-gold-accent); border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 15px; margin-bottom: 10px;">Provisional Feasibility Estimates</h4>
+                        
+                        <div class="calc-result-item">
+                            <div class="calc-result-label">Provisional Upgraded Carpet Area (Estimated Range)*</div>
+                            <div class="calc-result-val" id="res-upgraded-area">~ 750 - 810 Sq.Ft.</div>
+                        </div>
+
+                        <div class="calc-result-item">
+                            <div class="calc-result-label">Provisional Hardship Corpus Fund (Estimated Range)*</div>
+                            <div class="calc-result-val" id="res-corpus-fund">~ ₹ 7.0L - 8.6L</div>
+                        </div>
+
+                        <div class="calc-result-item">
+                            <div class="calc-result-label">Provisional Relocation Rental (Estimated Range)*</div>
+                            <div class="calc-result-val" id="res-rent-comp">~ ₹ 25,000 - 29,500 / mo.</div>
+                        </div>
+                        
+                        <a href="contact.html?role=society" class="btn btn-primary" style="margin-top: 15px; width:100%; border-color: var(--color-gold-accent); color: var(--color-dark-bg); background-color: var(--color-gold-accent);">Book Professional Feasibility Audit</a>
+
+                        <!-- Elegant Non-Binding Regulatory Safeguard -->
+                        <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 10px; line-height: 1.6; opacity: 0.65; color: rgba(255,255,255,0.9); text-align: justify;">
+                            <span style="color: var(--color-gold-accent); font-weight: 700; text-transform: uppercase; font-size: 9px; display: block; margin-bottom: 5px; letter-spacing: 1px;">Regulatory &amp; Legal Safeguard</span>
+                            *Disclaimer: The metrics generated above are provisional, non-binding conceptual projections computed for general information purposes only and do not constitute a commercial solicitation, legal representation, or a contractual commitment by Suricon Realty. Actual upgraded carpet areas, hardship corpus payouts, and monthly relocation rental provisions are strictly subject to detailed physical site surveys, municipal DP setbacks, Development Control &amp; Promotion Regulations (DCPR), and final mutually registered Development Agreements (DA) executed with the Housing Society.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. THE REDEVELOPMENT ROADMAP -->
+        <section style="background-color: var(--color-navy); color: var(--color-white); padding: 120px var(--site-padding-x); border-top: 1px solid var(--color-border-dark);">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <span class="section-eyebrow" style="color: var(--color-gold-accent);">Operational Mechanics</span>
+                <h2 class="section-title" style="color: #ffffff;">Our Step-by-Step <em>Redevelopment Roadmap</em></h2>
+                <p style="max-width:600px; opacity:0.8; font-size:14.5px; line-height:1.8;">We bring Project Management Consultant (PMC) precision to every developmental milestone, ensuring transparency and absolute regulatory compliance.</p>
+                
+                <div class="roadmap-timeline">
+                    <!-- Step 1 -->
+                    <div class="roadmap-step reveal reveal-left">
+                        <span class="roadmap-num">Milestone 01</span>
+                        <h3 class="roadmap-title" style="color:#ffffff;">Society Consent & Initial Layout</h3>
+                        <p class="roadmap-desc" style="color:rgba(255,255,255,0.7);">We present specialized architectural layout feasibility modules to the society general body. Once 51%+ consent is completed under Section 79A rules, we execute the formal Memorandum of Understanding (MOU).</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="roadmap-step reveal reveal-left">
+                        <span class="roadmap-num">Milestone 02</span>
+                        <h3 class="roadmap-title" style="color:#ffffff;">Detailed Blueprint & FSI Allocation</h3>
+                        <p class="roadmap-desc" style="color:rgba(255,255,255,0.7);">As Chartered Architects, we draft optimized floor plans utilizing maximum FSI (Development Index) and TDR permissions, securing maximum carpet area expansions and approving municipal layouts at record speeds.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="roadmap-step reveal reveal-left">
+                        <span class="roadmap-num">Milestone 03</span>
+                        <h3 class="roadmap-title" style="color:#ffffff;">Legal Agreements & MahaRERA Registration</h3>
+                        <p class="roadmap-desc" style="color:rgba(255,255,255,0.7);">We execute individual registered Development Agreements (DA) detailing the exact flat numbers, corpus allocations, and monthly rent timelines, and proceed to secure the mandatory MahaRERA registration.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="roadmap-step reveal reveal-left">
+                        <span class="roadmap-num">Milestone 04</span>
+                        <h3 class="roadmap-title" style="color:#ffffff;">Society Relocation & Demolition</h3>
+                        <p class="roadmap-desc" style="color:rgba(255,255,255,0.7);">We disburse temporary relocation rental support upfront on an annual basis (12 months rent together), allowing members to confidently secure rented spaces while we safely dismantle the old structure under advanced safety parameters.</p>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="roadmap-step reveal reveal-left">
+                        <span class="roadmap-num">Milestone 05</span>
+                        <h3 class="roadmap-title" style="color:#ffffff;">Structural Construction & Quality Audit</h3>
+                        <p class="roadmap-desc" style="color:rgba(255,255,255,0.7);">Excavation and structural concrete erection commence under our strict PMC supervision. We conduct routine material audits (cube test logs) and publish monthly site metrics transparently online.</p>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="roadmap-step reveal reveal-left">
+                        <span class="roadmap-num">Milestone 06</span>
+                        <h3 class="roadmap-title" style="color:#ffffff;">Occupation Clearance & Possession</h3>
+                        <p class="roadmap-desc" style="color:rgba(255,255,255,0.7);">On completing construction, we obtain the municipal Occupation Certificate (OC) and hand over the premium keys of their brand-new, landmark homes to our housing society partners.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FAQ ACCORDION -->
+        <section style="background-color: var(--color-cream-base); padding: 120px var(--site-padding-x); border-top: 1px solid var(--color-border-light);">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 50px;">
+                    <span class="section-eyebrow" style="margin: 0 auto 20px;">Common Clarifications</span>
+                    <h2 class="section-title">Society Redevelopment <em>FAQ</em></h2>
+                </div>
+                
+                <div class="faq-accordion reveal">
+                    <!-- Q1 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger">Are there any hidden costs involved for existing society members?</button>
+                        <div class="faq-panel">
+                            <p>None. Building redevelopment is completely financed by Suricon Realty. Existing members receive new, modernized flats with upgraded carpet areas at absolute zero cost. To ensure members can comfortably secure rented homes, we disburse the temporary relocation rental compensation upfront on an annual basis (12 months rent in a single advance payment). Members manage their own shifting and brokerage logistics directly using these funds.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger">What happens if the project timeline gets delayed?</button>
+                        <div class="faq-panel">
+                            <p>Our Development Agreements include a legally binding timeline (typically 15–24 months) backed by severe default penalties. Under MahaRERA rules, a developer is mandated to pay compensatory interest and cover your rents indefinitely if milestones are violated, protecting residents 100%.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger">What is a Corpus Fund and how is it distributed?</button>
+                        <div class="faq-panel">
+                            <p>A corpus fund is a capital reserve dished out to the society by the developer to cover future property taxes, increased maintenance of new facilities (lifts, water systems), and as a financial bonus. It is divided proportionately among members and released in phased installments (e.g. MOU signing, demolition, final OC handover).</p>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger">How is Suricon's architect-led redevelopment different from standard builders?</button>
+                        <div class="faq-panel">
+                            <p>Standard developers buy cookie-cutter blueprint packages, resulting in cramped kitchens, wasted hallways, and bad cross-ventilation. As Chartered Architects, we draft bespoke spatial structures, aligning concrete columns to walls and optimizing passages, returning that raw space to you as a larger flat.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meeting Booking CTA Card -->
+                <div class="reveal reveal-up" style="margin-top: 60px; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto; padding: 50px 40px; border: 1px solid var(--color-border-light); background-color: var(--color-white); border-radius: 4px; box-shadow: 0 15px 35px rgba(0,0,0,0.02);">
+                    <span class="section-eyebrow" style="margin: 0 auto 15px;">Initiate Your Project</span>
+                    <h3 style="font-family: var(--font-primary); font-weight: 700; font-size: 22px; color: var(--color-navy); margin-bottom: 15px;">Ready to Take Your Redevelopment Ahead?</h3>
+                    <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-muted); margin-bottom: 30px; max-width: 650px; margin-left: auto; margin-right: auto;">
+                        Whether you are an active society member gathering initial information, a Managing Committee representative, or ready to present to your entire housing society General Body—we are here to guide you. Schedule a personal feasibility presentation and meeting with Aasim Mansuri to evaluate your building's scope.
+                    </p>
+                    <a href="contact.html?role=society" class="btn" style="border: 1px solid var(--color-navy); color: #ffffff; background-color: var(--color-navy); padding: 14px 35px; display: inline-block; letter-spacing: 2px; transition: all 0.3s ease;" onmouseenter="this.style.backgroundColor='transparent'; this.style.color='var(--color-navy)';" onmouseleave="this.style.backgroundColor='var(--color-navy)'; this.style.color='#ffffff';">BOOK PROFESSIONAL FEASIBILITY REPORT</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="margin-bottom: 15px;">
+                    <img src="assets/logos/logo.png" alt="Suricon Realty Logo" class="logo-img">
+                </a>
+                <p class="footer-text">Suricon Realty is a premium architectural developer and real estate co-investment partner. We design high-efficiency, premium environments for societies and secure yield options for investors.</p>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="redevelopment.html">Redevelopment Portal</a></li>
+                    <li><a href="invest.html">Co-Investment Lounges</a></li>
+                    <li><a href="contact.html">Send Inquiry</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Suburban Corridors</h4>
+                <ul>
+                    <li><a href="redevelopment.html">Vasai West Societies</a></li>
+                    <li><a href="redevelopment.html">Naigaon Developments</a></li>
+                    <li><a href="redevelopment.html">Bhayandar Redevelopments</a></li>
+                    <li><a href="invest.html">Kharghar Sector 35 pipeline</a></li>
+                    <li><a href="invest.html">Taloja-Panvel Investment</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Contact HQ</h4>
+                <div class="footer-contact-info">
+                    <p>
+                        <span class="label">Call Direct</span>
+                        <strong>+91 97028 70285</strong>
+                    </p>
+                    <p>
+                        <span class="label">Corporate Email</span>
+                        <strong>aasim@suriconrealty.com</strong>
+                    </p>
+                    <p>
+                        <span class="label">South Mumbai Office</span>
+                        31-C-6, Memonwada Road,<br>Mumbai – 400003, MH, India
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2026 Suricon Realty. All rights reserved. Managed with strict adherence to MahaRERA and municipal corporate regulations.</p>
+            <p><a href="index.html">www.suriconrealty.com</a></p>
+        </div>
+    </footer>
+
+    <!-- Brand Customizer (Development Utility) -->
+    <div id="brand-customizer" class="reveal" style="position: fixed; bottom: 30px; right: 30px; z-index: 10000; display: block;">
+        <button id="customizer-toggle" class="btn-primary" style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: none; cursor: pointer;">
+            ⚙️
+        </button>
+        <div id="customizer-panel" style="position: absolute; bottom: 70px; right: 0; width: 320px; background: rgba(7, 11, 17, 0.95); border: 1px solid rgba(197, 168, 128, 0.3); backdrop-filter: blur(20px); border-radius: 4px; padding: 25px; display: none; flex-direction: column; gap: 15px; color: #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            <h4 style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-gold-accent); border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; margin-bottom: 5px;">Brand Identity Customizer</h4>
+            <p style="font-size: 11px; opacity: 0.6; line-height: 1.6; margin-bottom: 10px;">Select from your 23 designer logo concepts to see how they render live on your new website. Your choice persists across pages.</p>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-height: 180px; overflow-y: auto; padding-right: 5px;" id="logo-select-grid">
+                <!-- Buttons 1 to 23 injected dynamically by JS -->
+            </div>
+            <button id="customizer-close" class="btn btn-primary" style="padding: 10px 0; font-size: 9px; width: 100%; margin-top: 10px; background-color: var(--color-gold); border-color: var(--color-gold); color: var(--color-navy);">Apply Identity</button>
+        </div>
+    </div>
+
+    <!-- Behavior Script -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Local FAQ Toggler
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const trigger = item.querySelector('.faq-trigger');
+            trigger.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(el => el.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+

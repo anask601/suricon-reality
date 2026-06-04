@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suricon Realty — Developers & Investment Partners | Mumbai Suburbs</title>
+    <meta name="description" content="Suricon Realty is a premium architect-led real estate developer and investment partner focusing on housing society redevelopment and secure co-investment in Mumbai suburbs.">
+    <!-- Premium Stylesheet -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        /* Unique Page Specific Layout overrides */
+        .home-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(7, 11, 17, 0.9) 30%, rgba(12, 25, 44, 0.8) 100%), url('assets/images/hero_render.png');
+            background-size: cover;
+            background-position: center;
+            padding-top: 100px;
+            color: var(--color-white);
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--color-gold-accent);
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-size: clamp(38px, 5vw, 68px);
+            font-family: var(--font-accent);
+            line-height: 1.1;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--color-gold-accent);
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 45px;
+            max-width: 640px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Dual Path Portals */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .portal-card {
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .portal-redevelopment {
+            background-color: var(--color-cream-dark);
+            border: 1px solid var(--color-border-light);
+            color: var(--color-navy);
+            padding: 60px;
+        }
+
+        .portal-investment {
+            background-color: var(--color-navy);
+            border: 1px solid var(--color-border-dark);
+            color: var(--color-white);
+            padding: 60px;
+        }
+
+        .portal-card h3 {
+            font-size: clamp(24px, 3vw, 36px);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .portal-card p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        /* Hotspots */
+        .hotspot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .hotspot-card {
+            position: relative;
+            height: 380px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .hotspot-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(7, 11, 17, 0.95) 20%, rgba(7, 11, 17, 0.2) 100%);
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .hotspot-card:hover::before {
+            background: linear-gradient(0deg, rgba(12, 25, 44, 0.98) 35%, rgba(7, 11, 17, 0.1) 100%);
+        }
+
+        .hotspot-card-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .hotspot-card:hover .hotspot-card-img {
+            transform: scale(1.08);
+        }
+
+        .hotspot-content {
+            position: relative;
+            z-index: 2;
+            color: var(--color-white);
+        }
+
+        .hotspot-tag {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--color-gold-accent);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hotspot-name {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .hotspot-desc {
+            font-size: 13px;
+            line-height: 1.7;
+            opacity: 0.75;
+            margin-bottom: 20px;
+            max-width: 480px;
+        }
+
+        .hotspot-bullets {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hotspot-bullet {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: rgba(197, 168, 128, 0.15);
+            border: 1px solid rgba(197, 168, 128, 0.3);
+            color: var(--color-gold-accent);
+            padding: 4px 10px;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="home-page">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-ring"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header-dark">
+        <a href="index.html" class="logo">
+            <img src="assets/logos/logo.png" alt="Suricon Realty Logo" class="logo-img">
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li class="active"><a href="index.html">Home</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="redevelopment.html">Redevelopment</a></li>
+                <li><a href="invest.html">Co-Investment</a></li>
+                <li><a href="contact.html">Inquire</a></li>
+            </ul>
+            <a href="contact.html" class="nav-cta" style="background-color: var(--color-gold); border-color: var(--color-gold); color: var(--color-navy);">Enquire Now</a>
+        </nav>
+        <button class="mobile-menu-btn" aria-label="Toggle Menu">
+            <span style="background-color: #ffffff;"></span>
+            <span style="background-color: #ffffff;"></span>
+            <span style="background-color: #ffffff;"></span>
+        </button>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main>
+
+        <!-- 1. HERO SECTION -->
+        <section class="home-hero">
+            <div class="hero-grid">
+                <div class="reveal">
+                    <span class="hero-tag">Developers & Investment Partners</span>
+                    <h1 class="hero-title">Where <em>Architectural Vision</em> Meets Concrete Returns.</h1>
+                    <p class="hero-desc">Suricon Realty specializes in building redevelopment and investment partnerships across Mumbai's high-growth suburban corridors — transforming ageing structures into modern living spaces.</p>
+                    <div class="hero-actions">
+                        <a href="redevelopment.html" class="btn btn-primary">Society Redevelopment</a>
+                        <a href="invest.html" class="btn btn-white">Investor Tiers</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MARQUEE BAR -->
+        <div class="marquee-wrapper">
+            <div class="marquee-content">
+                <span class="highlight">Architect-Led Development</span>
+                <span>RERA Approved Pipelines</span>
+                <span class="highlight">G+6 PMC Expertise</span>
+                <span>100% Capital Security</span>
+                <span class="highlight">Mumbai Suburban Corridor Specialist</span>
+                <span>Sub-₹5 Crore Fast Turnaround Ratios</span>
+                <span class="highlight">Architect-Led Development</span>
+                <span>RERA Approved Pipelines</span>
+                <span class="highlight">G+6 PMC Expertise</span>
+                <span>100% Capital Security</span>
+                <span class="highlight">Mumbai Suburban Corridor Specialist</span>
+                <span>Sub-₹5 Crore Fast Turnaround Ratios</span>
+            </div>
+        </div>
+
+        <!-- 3. THE DUAL PORTAL ENTRY -->
+        <section style="background-color: var(--color-cream-base); padding: 120px var(--site-padding-x);">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <span class="section-eyebrow">Select Your Pathway</span>
+                <h2 class="section-title">Designed for <em>Societies</em> & <em>Investment Partners</em></h2>
+                <p class="section-desc">We combine design intelligence with financial discipline. Find the gateway tailored to your requirements below.</p>
+                
+                <div class="portal-grid">
+                    <!-- Society Gateway -->
+                    <div class="portal-card portal-redevelopment reveal reveal-left">
+                        <div>
+                            <span style="font-size: 40px; margin-bottom: 20px; display:block;">🏢</span>
+                            <h3>Housing Societies & Land Owners</h3>
+                            <p>Tired of ageing pipes, leaking walls, and no elevator? Partner with a Chartered Architect developer. Get up to 25%+ extra carpet area, spacious aesthetic layouts, strict RERA safety guidelines, zero cost, handsome corpus funds, and premium temporary relocation rentals.</p>
+                        </div>
+                        <a href="redevelopment.html" class="btn btn-secondary" style="border-color: var(--color-navy); color: var(--color-navy); align-self: flex-start;">Explore Redevelopment →</a>
+                    </div>
+
+                    <!-- Investor Gateway -->
+                    <div class="portal-card portal-investment reveal reveal-right">
+                        <div>
+                            <span style="font-size: 40px; margin-bottom: 20px; display:block;">💼</span>
+                            <h3>Co-Investment Partners</h3>
+                            <p>Unlock structured co-investment real estate yields. We deliberately focus on highly secure, fast-cycle, sub-₹5 Crore projects in high-demand corridors. Get backed by 100% escrow protection, complete ledger audits, and robust legal security from ₹10 Lakhs upwards.</p>
+                        </div>
+                        <a href="invest.html" class="btn btn-primary" style="align-self: flex-start;">Explore Investor Lounge →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CORE PHILOSOPHY & FOUNDER PROFILE -->
+        <section style="background-color: var(--color-navy); color: var(--color-white); padding: 120px var(--site-padding-x); border-top: 1px solid var(--color-border-dark);">
+            <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+                <div class="reveal reveal-left">
+                    <span class="section-eyebrow" style="color:var(--color-gold-accent);">The Architect's Precision</span>
+                    <h2 class="section-title" style="color:#ffffff;">Why <em>Architect-Led</em> Redevelopment Matters</h2>
+                    <p style="margin-bottom: 25px; opacity: 0.8; font-size: 15px; line-height: 1.8;">Most developers operate strictly as brokers, subletting design to external teams. As a Chartered Architect, Aasim Mansuri takes a different approach: layouts are drafted with space-efficiency in mind, saving construction costs, providing maximum carpet area bonuses to residents, and maintaining superior structural safety.</p>
+                    <p style="margin-bottom: 25px; opacity: 0.8; font-size: 15px; line-height: 1.8;">Our history includes consulting on residential projects (such as the G+6 residential tower for Kantharia Group in Vasai West Tamtalao) in a Project Management capacity, contributing to regulatory alignment and structural design coordination.</p>
+                    <a href="about.html" class="btn btn-primary">Our Story & Credentials</a>
+                </div>
+                <div class="reveal reveal-right" style="position: relative;">
+                    <div class="glass-card" style="padding: 50px; border-color: rgba(197, 168, 128, 0.25); background: rgba(255,255,255,0.03);">
+                        <span style="font-size: 40px; display: block; margin-bottom: 20px; color: var(--color-gold);">“</span>
+                        <blockquote style="font-family: var(--font-accent); font-size: 20px; font-style: italic; line-height: 1.8; margin-bottom: 30px; color: rgba(255,255,255,0.9);">
+                            We do not construct mere square footage; we design the structural containers of your family's future and your capital's growth. Transparency is our greatest design asset.
+                        </blockquote>
+                        <div style="display:flex; align-items:center; gap:16px;">
+                            <div style="width: 48px; height: 48px; border: 1.5px solid var(--color-gold); border-radius: 50%; overflow: hidden;">
+                                <img src="assets/images/aasim_mansuri.png" alt="Aasim Mansuri" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div>
+                                <h4 style="font-family: var(--font-primary); font-weight: 700; font-size: 14px; color: var(--color-white);">Aasim Mansuri</h4>
+                                <p style="font-size: 10px; text-transform:uppercase; letter-spacing: 2px; color: var(--color-gold-accent); margin-top:2px;">Chartered Architect & Founder</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TARGET HOTSPOTS SUBURBS -->
+        <section style="background-color: var(--color-cream-base); padding: 120px var(--site-padding-x); border-top: 1px solid var(--color-border-light);">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <span class="section-eyebrow">Strategic Corridors</span>
+                <h2 class="section-title">Mumbai Suburbs <em>Target Locations</em></h2>
+                <p class="section-desc">We specialize strictly in micro-markets which offer the best ratio of demand elasticity, infrastructural catalysts, and land yield potentials.</p>
+                
+                <div class="hotspot-grid">
+                    <!-- Vasai-Bhayandar-Naigaon -->
+                    <div class="hotspot-card reveal reveal-left">
+                        <img src="assets/images/vasai_redevelopment.png" class="hotspot-card-img" alt="Vasai-Virar Redevelopment Corridor">
+                        <div class="hotspot-content">
+                            <span class="hotspot-tag">Western Extended Suburbs</span>
+                            <h3 class="hotspot-name">Bhayandar – Naigaon – Vasai</h3>
+                            <p class="hotspot-desc">Characterized by hundreds of cooperative housing societies constructed in the late 1980s and 90s now seeking redevelopment. Features massive railway connectivity and robust municipal development.</p>
+                            <div class="hotspot-bullets">
+                                <span class="hotspot-bullet">High Redevelopment Demand</span>
+                                <span class="hotspot-bullet">Western Line Hub</span>
+                                <span class="hotspot-bullet">Fast Approvals</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kharghar-Taloja-Panvel -->
+                    <div class="hotspot-card reveal reveal-right">
+                        <img src="assets/images/kharghar_landscape.png" class="hotspot-card-img" alt="Kharghar CIDCO Sector">
+                        <div class="hotspot-content">
+                            <span class="hotspot-tag">Navi Mumbai Planned Sector</span>
+                            <h3 class="hotspot-name">Taloja – Kharghar – Panvel</h3>
+                            <p class="hotspot-desc">A highly planned, clean sector administered by CIDCO. High demand from white-collar professionals working in corporate offices. Major catalysts include the upcoming Navi Mumbai International Airport and Metro corridors.</p>
+                            <div class="hotspot-bullets">
+                                <span class="hotspot-bullet">CIDCO Layouts</span>
+                                <span class="hotspot-bullet">Airport Catalyst</span>
+                                <span class="hotspot-bullet">Premium Demographics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="margin-bottom: 15px;">
+                    <img src="assets/logos/logo.png" alt="Suricon Realty Logo" class="logo-img">
+                </a>
+                <p class="footer-text">Suricon Realty is a premium architectural developer and real estate co-investment partner. We design high-efficiency, premium environments for societies and secure yield options for investors.</p>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="redevelopment.html">Redevelopment Portal</a></li>
+                    <li><a href="invest.html">Co-Investment Lounges</a></li>
+                    <li><a href="contact.html">Send Inquiry</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Suburban Corridors</h4>
+                <ul>
+                    <li><a href="redevelopment.html">Vasai West Societies</a></li>
+                    <li><a href="redevelopment.html">Naigaon Developments</a></li>
+                    <li><a href="redevelopment.html">Bhayandar Redevelopments</a></li>
+                    <li><a href="invest.html">Kharghar Sector 35 pipeline</a></li>
+                    <li><a href="invest.html">Taloja-Panvel Investment</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Contact HQ</h4>
+                <div class="footer-contact-info">
+                    <p>
+                        <span class="label">Call Direct</span>
+                        <strong>+91 97028 70285</strong>
+                    </p>
+                    <p>
+                        <span class="label">Corporate Email</span>
+                        <strong>aasim@suriconrealty.com</strong>
+                    </p>
+                    <p>
+                        <span class="label">South Mumbai Office</span>
+                        31-C-6, Memonwada Road,<br>Mumbai – 400003, MH, India
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2026 Suricon Realty. All rights reserved. Managed with strict adherence to MahaRERA and municipal corporate regulations.</p>
+            <p><a href="index.html">www.suriconrealty.com</a></p>
+        </div>
+    </footer>
+
+    <!-- Brand Customizer (Development Utility) -->
+    <div id="brand-customizer" class="reveal" style="position: fixed; bottom: 30px; right: 30px; z-index: 10000; display: block;">
+        <button id="customizer-toggle" class="btn-primary" style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: none; cursor: pointer;">
+            ⚙️
+        </button>
+        <div id="customizer-panel" style="position: absolute; bottom: 70px; right: 0; width: 320px; background: rgba(7, 11, 17, 0.95); border: 1px solid rgba(197, 168, 128, 0.3); backdrop-filter: blur(20px); border-radius: 4px; padding: 25px; display: none; flex-direction: column; gap: 15px; color: #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            <h4 style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-gold-accent); border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; margin-bottom: 5px;">Brand Identity Customizer</h4>
+            <p style="font-size: 11px; opacity: 0.6; line-height: 1.6; margin-bottom: 10px;">Select from your 23 designer logo concepts to see how they render live on your new website. Your choice persists across pages.</p>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-height: 180px; overflow-y: auto; padding-right: 5px;" id="logo-select-grid">
+                <!-- Buttons 1 to 23 injected dynamically by JS -->
+            </div>
+            <button id="customizer-close" class="btn btn-primary" style="padding: 10px 0; font-size: 9px; width: 100%; margin-top: 10px; background-color: var(--color-gold); border-color: var(--color-gold); color: var(--color-navy);">Apply Identity</button>
+        </div>
+    </div>
+
+    <!-- Behavior Script -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

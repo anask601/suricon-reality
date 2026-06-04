@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Co-Investment Tiers — Suricon Realty | Developers & Investment Partners</title>
+    <meta name="description" content="Explore real estate co-investment yields with Suricon Realty. Interactive yields estimator across our 5 exclusive investor tiers (Cafe, Lounge, Suite, Penthouse, Island).">
+    <!-- Premium Stylesheet -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        /* Investment Page specific layout - Pure Premium Dark Theme */
+        body {
+            background-color: var(--color-dark-bg);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .invest-hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(7, 11, 17, 0.95) 40%, rgba(12, 25, 44, 0.85) 100%), url('assets/images/investor_bg.png');
+            background-size: cover;
+            background-position: center;
+            padding: 120px var(--site-padding-x) 80px; /* Aligns padding horizontally with standard sections */
+        }
+
+        .invest-hero-content {
+            max-width: 800px;
+            margin: 0;
+            text-align: left;
+        }
+
+        .invest-hero h1 {
+            font-size: clamp(34px, 5vw, 64px);
+            color: var(--color-white);
+            margin-bottom: 25px;
+            line-height: 1.15;
+        }
+
+        .invest-hero h1 em {
+            font-style: italic;
+            color: var(--color-gold-accent);
+        }
+
+        /* 5 Tiers Grid */
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .inv-tier-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+            padding: 30px 16px; /* Decreased horizontal padding to maximize title width */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: auto;
+            min-height: 550px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .inv-tier-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--color-gold);
+            transform: scaleX(0);
+            transition: var(--transition-smooth);
+        }
+
+        .inv-tier-card:hover {
+            border-color: rgba(197, 168, 128, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-8px);
+        }
+
+        .inv-tier-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Active highlight driven by JS slider */
+        .inv-tier-card.active-tier {
+            border-color: var(--color-gold-accent);
+            background: rgba(197, 168, 128, 0.08);
+            box-shadow: 0 15px 40px rgba(197, 168, 128, 0.12);
+        }
+
+        .inv-tier-card.active-tier::before {
+            transform: scaleX(1);
+            background-color: var(--color-gold-accent);
+        }
+
+        .inv-tier-badge {
+            position: absolute;
+            top: 12px;
+            right: -24px;
+            background: var(--color-gold);
+            color: var(--color-dark-bg);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 3px 24px;
+            transform: rotate(45deg);
+            text-transform: uppercase;
+        }
+
+        .tier-emoji {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .tier-name {
+            font-family: var(--font-accent);
+            font-size: 24px; /* Optimized font size ensures "Investors Penthouse" fits on a single line */
+            color: var(--color-white);
+            margin-bottom: 8px;
+            font-weight: 500;
+            height: 38px; /* Fixed height for 1-line title ensures perfect range alignment */
+            line-height: 1.2;
+            display: block;
+        }
+
+        .tier-range {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-gold-accent);
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .tier-desc {
+            font-size: 12px;
+            line-height: 1.7;
+            opacity: 0.65;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .tier-perks {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 20px;
+            margin-bottom: 25px;
+        }
+
+        .tier-perks li {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tier-perks li::before {
+            content: '✓';
+            color: var(--color-gold);
+            font-weight: 700;
+        }
+
+        .tier-action-btn {
+            background-color: transparent;
+            border: 1px solid rgba(197, 168, 128, 0.4);
+            color: rgba(255,255,255,0.7);
+            padding: 10px 0;
+            text-align: center;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: var(--transition-quick);
+        }
+
+        .inv-tier-card:hover .tier-action-btn,
+        .inv-tier-card.active-tier .tier-action-btn {
+            background-color: var(--color-gold);
+            border-color: var(--color-gold);
+            color: var(--color-navy);
+        }
+
+        /* Hero CTA Buttons Styling */
+        .btn-gold-ghost {
+            background-color: transparent;
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold-accent);
+        }
+
+        .btn-gold-ghost:hover {
+            background-color: var(--color-gold);
+            border-color: var(--color-gold);
+            color: var(--color-navy) !important;
+        }
+
+        /* Strategy details */
+        .strat-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* Responsive Grid Layout for Tiers */
+        @media (max-width: 1200px) {
+            .tiers-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 900px) {
+            .tiers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .tiers-grid {
+                grid-template-columns: 1fr;
+            }
+            .inv-tier-card {
+                min-height: auto;
+                height: auto;
+            }
+            .tier-name {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode-active invest-page">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-ring"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header-dark">
+        <a href="index.html" class="logo">
+            <img src="assets/logos/logo.png" alt="Suricon Realty Logo" class="logo-img">
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="redevelopment.html">Redevelopment</a></li>
+                <li class="active"><a href="invest.html">Co-Investment</a></li>
+                <li><a href="contact.html">Inquire</a></li>
+            </ul>
+            <a href="contact.html" class="nav-cta" style="background-color: var(--color-gold); border-color: var(--color-gold); color: var(--color-navy);">Enquire Now</a>
+        </nav>
+        <button class="mobile-menu-btn" aria-label="Toggle Menu">
+            <span style="background-color: #ffffff;"></span>
+            <span style="background-color: #ffffff;"></span>
+            <span style="background-color: #ffffff;"></span>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- 1. HERO SECTION -->
+        <section class="invest-hero">
+            <div style="max-width: 1400px; margin: 0 auto; width: 100%;">
+                <div class="invest-hero-content reveal">
+                    <span class="section-eyebrow" style="color:var(--color-gold-accent); margin-bottom: 20px;">Invest With Us</span>
+                    <h1>Trust is our root and <em>growth</em> is the fruit.</h1>
+                    <p style="font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.8; max-width: 680px; margin: 0;">Participate directly in prime suburban housing society redevelopments. Backed by 100% Escrow ledger structures, clean RERA auditing, and managed under Aasim Mansuri's Chartered PMC supervisions, we deliver fast-turnaround capital options starting from ₹10 Lakhs upwards.</p>
+                    <div style="margin-top: 35px;">
+                        <a href="#co-investment-tiers" class="btn btn-primary" style="padding-left: 64px; padding-right: 64px;">Investment Plans</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. THE 5 TIERS GRID -->
+        <section style="background-color: rgba(255,255,255,0.01); padding: 120px var(--site-padding-x); border-top: 1px solid var(--color-border-dark);">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <span class="section-eyebrow" style="margin: 0 auto 20px;">Exclusive Gateway</span>
+                    <h2 id="co-investment-tiers" class="section-title" style="color:#ffffff;">Our Five <em>Co-Investment Tiers</em></h2>
+                </div>
+                
+                <div class="tiers-grid">
+                    <!-- Tier 1: Café -->
+                    <div class="inv-tier-card reveal reveal-up" id="tier-cafe">
+                        <div>
+                            <div class="tier-emoji">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin-bottom: 5px;"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg>
+                            </div>
+                            <h3 class="tier-name">Investors Café</h3>
+                            <div class="tier-range">₹10L – ₹25L</div>
+                            <p class="tier-desc">Our foundational entry scope. Designed for professionals and first-time investors seeking stable yields backed by strict project safety.</p>
+                            <ul class="tier-perks">
+                                <li>Quarterly yield payouts</li>
+                                <li>Registered co-investment deed</li>
+                                <li>Monthly progress snapshots</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html?role=investor&tier=cafe" class="tier-action-btn">Enquire Café</a>
+                    </div>
+
+                    <!-- Tier 2: Lounge -->
+                    <div class="inv-tier-card reveal reveal-up delay-1" id="tier-lounge">
+                        <div class="inv-tier-badge">Elite</div>
+                        <div>
+                            <div class="tier-emoji">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin-bottom: 5px;"><path d="M4 18v3"></path><path d="M20 18v3"></path><path d="M19 14v4H5v-4"></path><path d="M3 11a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"></path><path d="M12 2a4 4 0 0 1 4 4v2H8V6a4 4 0 0 1 4-4Z"></path></svg>
+                            </div>
+                            <h3 class="tier-name">Investors Lounge</h3>
+                            <div class="tier-range">₹25L – ₹50L</div>
+                            <p class="tier-desc">Step up into enhanced yield potentials with prioritised disbursements and direct access to construction audit parameters.</p>
+                            <ul class="tier-perks">
+                                <li>Bi-monthly yield payouts</li>
+                                <li>Bi-monthly site tour clearances</li>
+                                <li>Extended security covenants</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html?role=investor&tier=lounge" class="tier-action-btn">Enquire Lounge</a>
+                    </div>
+
+                    <!-- Tier 3: Suite -->
+                    <div class="inv-tier-card reveal reveal-up delay-2" id="tier-suite">
+                        <div class="inv-tier-badge">Premium</div>
+                        <div>
+                            <div class="tier-emoji">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin-bottom: 5px;"><circle cx="7" cy="12" r="3"></circle><path d="M9.5 9.5 15 4h5v5h-2.5V11.5H15v2.5H9.5"></path></svg>
+                            </div>
+                            <h3 class="tier-name">Investors Suite</h3>
+                            <div class="tier-range">₹50L – ₹1Cr</div>
+                            <p class="tier-desc">Exceptional principal yield scale backed by specialized ESCROW safety agreements and priority queues for upcoming pipelines.</p>
+                            <ul class="tier-perks">
+                                <li>Monthly yield payouts</li>
+                                <li>Project Escrow safety check</li>
+                                <li>Named project co-investor</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html?role=investor&tier=suite" class="tier-action-btn">Enquire Suite</a>
+                    </div>
+
+                    <!-- Tier 4: Penthouse -->
+                    <div class="inv-tier-card reveal reveal-up delay-3" id="tier-penthouse">
+                        <div>
+                            <div class="tier-emoji">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin-bottom: 5px;"><rect x="2" y="2" width="9" height="20" rx="1"></rect><rect x="13" y="8" width="9" height="14" rx="1"></rect><line x1="6" y1="6" x2="6" y2="6"></line><line x1="6" y1="10" x2="6" y2="10"></line><line x1="6" y1="14" x2="6" y2="14"></line><line x1="17" y1="12" x2="17" y2="12"></line><line x1="17" y1="16" x2="17" y2="16"></line></svg>
+                            </div>
+                            <h3 class="tier-name">Investors Penthouse</h3>
+                            <div class="tier-range">₹1Cr – ₹5Cr</div>
+                            <p class="tier-desc">High-exposure co-investment at project scale. Enjoy direct profit-sharing brackets, ledger veto scopes, and structural input rights.</p>
+                            <ul class="tier-perks">
+                                <li>Proportionate project surplus</li>
+                                <li>MahaRERA direct ledger seat</li>
+                                <li>Direct founder liaison</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html?role=investor&tier=penthouse" class="tier-action-btn">Enquire Penthouse</a>
+                    </div>
+
+                    <!-- Tier 5: Island -->
+                    <div class="inv-tier-card reveal reveal-up delay-4" id="tier-island">
+                        <div>
+                            <div class="tier-emoji">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin-bottom: 5px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+                            </div>
+                            <h3 class="tier-name">Investors Island</h3>
+                            <div class="tier-range">Own the Project</div>
+                            <p class="tier-desc">You fund the entire developmental footprint. Suricon Realty operates end-to-end as the builder PMC while you retain 100% of project margins.</p>
+                            <ul class="tier-perks">
+                                <li>100% project surplus</li>
+                                <li>Full PMC execution by Suricon</li>
+                                <li>Bespoke white-label models</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html?role=investor&tier=island" class="tier-action-btn">Enquire Island</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE RETURNS ESTIMATOR -->
+        <section style="background-color: var(--color-dark-bg); padding: 120px var(--site-padding-x); border-top: 1px solid var(--color-border-dark);">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <span class="section-eyebrow" style="margin: 0 auto 20px;">Partner Analytics</span>
+                    <h2 class="section-title" style="color:#ffffff;">Co-Investment <em>Yield Estimator</em></h2>
+                    <p class="section-desc" style="margin-left:auto; margin-right:auto;">Slide to adjust your capital commitment budget and dynamically observe estimated yields, project scopes, and elite partnership perks.</p>
+                </div>
+                
+                <div class="calc-container glass-card reveal" style="background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.06);">
+                    <!-- Inputs -->
+                    <div class="calc-inputs">
+                        <div class="calc-range-wrapper">
+                            <div class="calc-range-header" style="color:#ffffff;">
+                                <span>Capital Commitment Amount</span>
+                                <span class="val" style="color:var(--color-gold-accent);"><span id="val-invest-amount">₹ 25 Lakhs</span></span>
+                            </div>
+                            <input type="range" class="calc-slider" id="invest-slider" min="10" max="500" step="5" value="25" style="background: var(--color-border-dark);">
+                        </div>
+                        <p style="font-size: 13px; opacity: 0.6; line-height: 1.7; color: rgba(255,255,255,0.85);">Adjusting the commitment automatically highlights your matched tier block in the grid below. Capital values exceeding ₹1 Crore (₹100L) scale into project profit-share frameworks.</p>
+                    </div>
+
+                    <!-- Outputs -->
+                    <div class="calc-results" style="background-color: rgba(7, 11, 17, 0.8); border-color: rgba(197, 168, 128, 0.2);">
+                        <h4 style="font-family: var(--font-primary); font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-gold-accent); border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 15px; margin-bottom: 10px;">Provisional Partnership Scope</h4>
+                        
+                        <div class="calc-result-item">
+                            <div class="calc-result-label">Assigned Investor Tier</div>
+                            <div class="calc-result-val" id="res-invest-tier">Investors Lounge 🛋️</div>
+                        </div>
+
+                        <div class="calc-result-item">
+                            <div class="calc-result-label">Target Return Rate (p.a.)</div>
+                            <div class="calc-result-val" id="res-invest-rate">14% - 16% p.a.</div>
+                        </div>
+
+                        <div class="calc-result-item">
+                            <div class="calc-result-label">Investment Commitment Cycle</div>
+                            <div class="calc-result-val" id="res-invest-duration">24-30 Months</div>
+                        </div>
+
+                        <div class="calc-result-item">
+                            <div class="calc-result-label">Payout Frequency & Structure</div>
+                            <div class="calc-result-val" id="res-invest-payout" style="font-size: 20px;">Bi-Monthly Yield + Security</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. THE SUB-5 CRORE PROJECT PHILOSOPHY -->
+        <section style="background-color: rgba(255,255,255,0.01); padding: 120px var(--site-padding-x); border-top: 1px solid var(--color-border-dark);">
+            <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center;">
+                <div class="reveal reveal-left">
+                    <span class="section-eyebrow" style="color:var(--color-gold-accent);">Liquidity & Safety</span>
+                    <h2 class="section-title" style="color:#ffffff;">The Power of <em>Sub-₹5 Crore</em> Projects</h2>
+                    <p style="opacity:0.75; font-size:15px; line-height:1.8; margin-bottom:20px;">Many developers undertake large township projects that require substantial investment and longer execution timelines. At Suricon Realty, we operate in the sub-₹5 Crore project segment deliberately. Smaller projects mean faster cycles, lower risk, and more predictable returns. For our investors, this translates into quicker profits with complete visibility.</p>
+                    <p style="opacity:0.75; font-size:15px; line-height:1.8; margin-bottom:30px;">Whether you're investing ₹10 Lakhs for the first time or backing an entire project, you will be treated as a true partner — not a number. Every developmental milestone is executed under strict Chartered PMC supervision, backed by project-segregated escrows and weekly ledger transparency.</p>
+                    <div style="display:inline-block; border: 1px solid rgba(197, 168, 128, 0.4); padding: 14px 28px; border-radius:2px; font-family: var(--font-accent); color:var(--color-gold-accent); font-size:18px;">
+                        Average Project Lifecycle: 15 – 24 Months
+                    </div>
+                </div>
+                
+                <div class="reveal reveal-right" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div class="glass-card" style="padding: 30px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="strat-icon" style="margin-bottom: 20px; display: block;">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <h4 style="color:#ffffff; font-family:var(--font-primary); font-weight:700; font-size:14px; margin-bottom:10px;">Escrow Segregation</h4>
+                        <p style="font-size:12.5px; opacity:0.6; line-height:1.7;">Your capital is securely mapped to a project-specific RERA-compliant Escrow account. Funds are disbursed strictly for brick-and-mortar execution on that local site.</p>
+                    </div>
+
+                    <div class="glass-card" style="padding: 30px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="strat-icon" style="margin-bottom: 20px; display: block;">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <h4 style="color:#ffffff; font-family:var(--font-primary); font-weight:700; font-size:14px; margin-bottom:10px;">Co-Investment Deeds</h4>
+                        <p style="font-size:12.5px; opacity:0.6; line-height:1.7;">Every rupee is legally protected by a registered Co-Investment Deed specifying exact exit parameters, yield schedules, and principal guarantees.</p>
+                    </div>
+
+                    <div class="glass-card" style="padding: 30px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="strat-icon" style="margin-bottom: 20px; display: block;">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <h4 style="color:#ffffff; font-family:var(--font-primary); font-weight:700; font-size:14px; margin-bottom:10px;">Complete Ledger Audits</h4>
+                        <p style="font-size:12.5px; opacity:0.6; line-height:1.7;">We disburse monthly ledger receipts, balance sheet snapshots, and photographic progress milestones to partners, maintaining total clarity.</p>
+                    </div>
+
+                    <div class="glass-card" style="padding: 30px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="strat-icon" style="margin-bottom: 20px; display: block;">
+                            <!-- Background Partner (with premium depth opacity) -->
+                            <circle cx="16" cy="7" r="3" opacity="0.65"></circle>
+                            <path d="M21 21v-1a2.5 2.5 0 0 0-2.5-2.5h-4.5" opacity="0.65"></path>
+                            <!-- Foreground Founder (fully solid) -->
+                            <circle cx="9" cy="8" r="4"></circle>
+                            <path d="M16 21v-1.5A3.5 3.5 0 0 0 12.5 16h-7A3.5 3.5 0 0 0 2 19.5V21"></path>
+                        </svg>
+                        <h4 style="color:#ffffff; font-family:var(--font-primary); font-weight:700; font-size:14px; margin-bottom:10px;">Founder Direct Channel</h4>
+                        <p style="font-size:12.5px; opacity:0.6; line-height:1.7;">Aasim Mansuri personally leads investor relationships. Partners enjoy direct access to our weekly PMC structural logs and FSI approval ledgers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="margin-bottom: 15px;">
+                    <img src="assets/logos/logo.png" alt="Suricon Realty Logo" class="logo-img">
+                </a>
+                <p class="footer-text">Suricon Realty is a premium architectural developer and real estate co-investment partner. We design high-efficiency, premium environments for societies and secure yield options for investors.</p>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="redevelopment.html">Redevelopment Portal</a></li>
+                    <li><a href="invest.html">Co-Investment Lounges</a></li>
+                    <li><a href="contact.html">Send Inquiry</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Suburban Corridors</h4>
+                <ul>
+                    <li><a href="redevelopment.html">Vasai West Societies</a></li>
+                    <li><a href="redevelopment.html">Naigaon Developments</a></li>
+                    <li><a href="redevelopment.html">Bhayandar Redevelopments</a></li>
+                    <li><a href="invest.html">Kharghar Sector 35 pipeline</a></li>
+                    <li><a href="invest.html">Taloja-Panvel Investment</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Contact HQ</h4>
+                <div class="footer-contact-info">
+                    <p>
+                        <span class="label">Call Direct</span>
+                        <strong>+91 97028 70285</strong>
+                    </p>
+                    <p>
+                        <span class="label">Corporate Email</span>
+                        <strong>aasim@suriconrealty.com</strong>
+                    </p>
+                    <p>
+                        <span class="label">South Mumbai Office</span>
+                        31-C-6, Memonwada Road,<br>Mumbai – 400003, MH, India
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2026 Suricon Realty. All rights reserved. Managed with strict adherence to MahaRERA and municipal corporate regulations.</p>
+            <p><a href="index.html">www.suriconrealty.com</a></p>
+        </div>
+    </footer>
+
+    <!-- Brand Customizer (Development Utility) -->
+    <div id="brand-customizer" class="reveal" style="position: fixed; bottom: 30px; right: 30px; z-index: 10000; display: block;">
+        <button id="customizer-toggle" class="btn-primary" style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: none; cursor: pointer;">
+            ⚙️
+        </button>
+        <div id="customizer-panel" style="position: absolute; bottom: 70px; right: 0; width: 320px; background: rgba(7, 11, 17, 0.95); border: 1px solid rgba(197, 168, 128, 0.3); backdrop-filter: blur(20px); border-radius: 4px; padding: 25px; display: none; flex-direction: column; gap: 15px; color: #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            <h4 style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-gold-accent); border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; margin-bottom: 5px;">Brand Identity Customizer</h4>
+            <p style="font-size: 11px; opacity: 0.6; line-height: 1.6; margin-bottom: 10px;">Select from your 23 designer logo concepts to see how they render live on your new website. Your choice persists across pages.</p>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-height: 180px; overflow-y: auto; padding-right: 5px;" id="logo-select-grid">
+                <!-- Buttons 1 to 23 injected dynamically by JS -->
+            </div>
+            <button id="customizer-close" class="btn btn-primary" style="padding: 10px 0; font-size: 9px; width: 100%; margin-top: 10px; background-color: var(--color-gold); border-color: var(--color-gold); color: var(--color-navy);">Apply Identity</button>
+        </div>
+    </div>
+
+    <!-- Behavior Script -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
