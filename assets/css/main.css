@@ -139,9 +139,7 @@ header.scrolled-dark {
 }
 
 .logo-img {
-    height: 82px; /* Massive prominent header logo height */
-    width: auto;
-    object-fit: contain;
+    width: 150px;
     filter: drop-shadow(0 2px 10px rgba(197, 168, 128, 0.15)); /* Premium gold-tinted glow */
     transition: var(--transition-smooth);
 }
